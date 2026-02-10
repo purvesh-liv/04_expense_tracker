@@ -20,9 +20,11 @@ expenseForm.addEventListener("submit", (e) =>{
             amount: amount
         }
         expenses.push(newExpense)
-        
         saveToLocal()
-        
+        updateTotal()
+
+        expenseNameInput.value = ""
+        expenseamountInput.value = ""
     }
 })
 
@@ -34,7 +36,12 @@ function saveToLocal(){
 }
 
 function calculatetotal(){
+   return expenses.reduce((sum, expense)=>sum + expense.amount, 0)
+}
 
+function updateTotal(){
+    totalAmount = calculatetotal()
+    total_amount_display.textContent = totalAmount.toFixed(2)
 }
 
 
